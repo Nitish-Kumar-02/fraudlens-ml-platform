@@ -4,6 +4,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && useradd -m appuser
 COPY app.py model.py ./
 COPY static static
+RUN chown -R appuser /app
 USER appuser
 EXPOSE 8001
 CMD ["uvicorn","app:app","--host","0.0.0.0","--port","8001"]
